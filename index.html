@@ -2646,6 +2646,36 @@ html[data-app] #ptr{display:grid}
 @media(max-width:768px) and (prefers-reduced-motion:reduce){
   html[data-app] #app.vin{animation:none!important}
 }
+
+/* ===== 27 · Landing web y onboarding de instalación =====
+   Prueba social del hero y banner de instalación para web móvil. La app
+   instalada (html[data-app]) oculta estos extras y conserva su piel compacta. */
+.hero .trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font:500 12px/1.3 var(--ff-body);color:#C8D2E3}
+.hero .trust b{color:#FDBA74;font-weight:800}
+.hero .cta.ol{white-space:nowrap}
+@media(max-width:768px){
+  html:not([data-app]) .hero .s{max-width:34ch!important}
+  html:not([data-app]) .hero .hbt{gap:8px!important}
+}
+html[data-app] .hero .s,
+html[data-app] .hero .trust,
+html[data-app] .hero .cta-owner{display:none!important}
+
+/* Banner de instalación (solo web móvil táctil, nunca en app) */
+#instbar{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:39;display:none;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(16,29,49,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px rgba(0,0,0,.45);color:var(--tx);font-family:var(--ff-body)}
+#instbar.on{display:flex;animation:instIn .3s ease-out}
+#instbar .ic{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--or);color:#fff}
+#instbar .ic svg{width:22px;height:22px}
+#instbar .tx{flex:1;min-width:0;line-height:1.25}
+#instbar .tx b{display:block;font-size:13.5px;font-weight:700}
+#instbar .tx span{font-size:11.5px;color:var(--ink-2)}
+#instbar button{border:0;font-family:inherit;font-weight:700;cursor:pointer}
+#instbar .goi{background:var(--or);color:#fff;padding:8px 12px;font-size:12.5px;border-radius:10px;flex:none}
+#instbar .x{background:none;color:var(--ink-2);font-size:19px;line-height:1;padding:2px 4px;flex:none}
+@keyframes instIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html[data-app] #instbar{display:none!important}
+@media(min-width:769px){#instbar{display:none!important}}
+@media(prefers-reduced-motion:reduce){#instbar.on{animation:none}}
 </style>
 <script>try{var _ist=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(_ist)document.documentElement.setAttribute('data-app','');if((navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||/[?&]lite=1/.test(location.search))document.documentElement.classList.add('lite')}catch(e){}</script>
 </head>
@@ -2706,7 +2736,7 @@ html[data-app] #ptr{display:grid}
 </div>
 <header><div class="logo" role="button" tabindex="0" style="cursor:pointer" aria-label="Ir a la página principal" onclick="go('inicio')" onkeydown="if(event.key==='Enter')go('inicio')"><div class="lg"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l6 4V5L6 9H4a1 1 0 0 0-1 1z" fill="#F2691D" stroke="none"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" fill="none" stroke="#F2691D" stroke-width="2" stroke-linecap="round"/></svg>AnunciateCR<span class="flg"><b style="background:#002B7F"></b><b style="background:#fff"></b><b style="background:#C8102E;flex:2"></b><b style="background:#fff"></b><b style="background:#002B7F"></b></span></div><small>Costa Rica</small></div><div class="hi"><button class="ib" aria-label="Avisos" onclick="openBell()"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i class="bdot" id="bellDot" hidden>0</i></button><button class="ib" id="hb" aria-label="Mi cuenta" onclick="go('perfil')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button></div></header>
 <div id="upd" hidden><span>Hay una versión nueva de AnunciateCR</span><button onclick="doUpd()">Actualizar</button></div>
-<main class="w" id="app"><div class="hero"><span class="eb">COSTA RICA · NEGOCIOS TICOS</span><h1>Negocios ticos,<br><span class="ac">cerca de ti.</span></h1><div class="hbt"><button class="cta">Explorar negocios <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button">Instalar app</button></div></div><div class="sec sec--dest" id="dest"><h2><span class="ey">ESTA SEMANA</span>Destacados</h2></div><div class="fr fr--dest" data-auto><div class="fc fc--dest" onclick="window.go&&go('negocio','BYvPJjCw1dqV3bQRqN5d')"><div class="fimg"><img class="fci" src="assets/destacado-1.webp" alt="Zona Eventos Los Santos" loading="eager" fetchpriority="high" decoding="async" width="440" height="440"><span class="ribbon-wrap" aria-hidden="true"><span class="ribbon"></span><span class="ribbon-text"><svg viewBox="0 0 24 24" width="18" height="18" fill="#FBBF24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span class="ribbon-word">DESTACADO</span></span></span></div><div class="fcb2"><b class="nm">Zona Eventos Los Santos</b><small class="dcat">Cátering</small><small class="drate"><i style="color:#FBBF24!important">★</i> <b style="color:#FFFFFF!important">Sin reseñas</b></small></div></div></div><div class="skl"><i></i><div><s style="width:60%"></s><s style="width:85%"></s><s style="width:40%"></s></div></div><div class="skl"><i></i><div><s style="width:50%"></s><s style="width:80%"></s><s style="width:35%"></s></div></div></main>
+<main class="w" id="app"><div class="hero"><span class="eb">COSTA RICA · NEGOCIOS TICOS</span><h1>Negocios ticos,<br><span class="ac">cerca de ti.</span></h1><p class="s">Descubre, sigue y contacta emprendimientos ticos. Gratis para empezar.</p><div class="hbt"><button class="cta" onclick="document.getElementById('neg').scrollIntoView({behavior:'smooth'})">Explorar negocios <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="cta ol cta-owner" onclick="go('publicar')">Registrar mi negocio</button></div><div class="trust"><span><b>7</b> provincias</span><span><b>Gratis</b> para publicar</span></div></div><div class="sec sec--dest" id="dest"><h2><span class="ey">ESTA SEMANA</span>Destacados</h2></div><div class="fr fr--dest" data-auto><div class="fc fc--dest" onclick="window.go&&go('negocio','BYvPJjCw1dqV3bQRqN5d')"><div class="fimg"><img class="fci" src="assets/destacado-1.webp" alt="Zona Eventos Los Santos" loading="eager" fetchpriority="high" decoding="async" width="440" height="440"><span class="ribbon-wrap" aria-hidden="true"><span class="ribbon"></span><span class="ribbon-text"><svg viewBox="0 0 24 24" width="18" height="18" fill="#FBBF24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span class="ribbon-word">DESTACADO</span></span></span></div><div class="fcb2"><b class="nm">Zona Eventos Los Santos</b><small class="dcat">Cátering</small><small class="drate"><i style="color:#FBBF24!important">★</i> <b style="color:#FFFFFF!important">Sin reseñas</b></small></div></div></div><div class="skl"><i></i><div><s style="width:60%"></s><s style="width:85%"></s><s style="width:40%"></s></div></div><div class="skl"><i></i><div><s style="width:50%"></s><s style="width:80%"></s><s style="width:35%"></s></div></div></main>
 <footer id="about" class="ftr"><div class="fi"><div class="fb"><div class="flogo"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l6 4V5L6 9H4a1 1 0 0 0-1 1z" fill="#F2691D"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" fill="none" stroke="#F2691D" stroke-width="2" stroke-linecap="round"/></svg>AnunciateCR <span class="flg"><b style="background:#002B7F"></b><b style="background:#fff"></b><b style="background:#C8102E;flex:2"></b><b style="background:#fff"></b><b style="background:#002B7F"></b></span></div><div class="fsl">Apoya lo nuestro</div><p><b>Descubre negocios locales. Conecta con lo nuestro.</b></p><p>Encuentra emprendimientos costarricenses, descubre productos y servicios, sigue tus negocios favoritos y mantente al día con sus ofertas, novedades y videos cortos.</p><p>¿Tienes un emprendimiento? Regístralo gratis, comparte tus novedades y dale más visibilidad a tu negocio.</p><div class="fmade">Hecho en Costa Rica <span class="flg"><b style="background:#002B7F"></b><b style="background:#fff"></b><b style="background:#C8102E;flex:2"></b><b style="background:#fff"></b><b style="background:#002B7F"></b></span></div></div>
 <div class="fcol"><b>Explorar</b><a role="button" tabindex="0" onclick="goSec('neg')">Negocios</a><a role="button" tabindex="0" onclick="openCats()">Categorías</a><a role="button" tabindex="0" onclick="goSec('dest')">Destacados</a><a role="button" tabindex="0" onclick="go('siguiendo')">Guardados</a></div>
 <div class="fcol"><b>Para negocios</b><a role="button" tabindex="0" onclick="go('publicar')">Publicar negocio</a><a role="button" tabindex="0" onclick="go('planes')">Planes y precios</a><a role="button" tabindex="0" onclick="go('destacar')">Destacar mi negocio</a></div>
@@ -2996,7 +3026,7 @@ function render0(){
    const D=document.querySelector('[data-dir]');if(D)D.innerHTML=l.length?bizList(l):(biz.length?emptyH('Sin resultados','Prueba con otra categoría o búsqueda.'):emptyH('Aún no hay negocios aquí','Sé el primero en publicar en tu zona.',`<button class="cta" onclick="go('publicar')">Registrar mi negocio</button>`))};
   const G=guides.filter(g=>g.video&&gvid(g.video));
   const promo=`<div class="promo" onclick="go('destacar')">${I('flame')}<b>Tu negocio aquí</b><p>Destácate y consigue más clientes en tu zona.</p><p style=\"margin-top:6px;font-weight:700;color:#FDBA74\">Fin de semana ${PRECIOS.destacado2} · 7 días ${PRECIOS.destacado7}</p></div>`;
-  A.innerHTML=`<div class="hero fade">${zona?`<span class="loc" onclick="setZona()">${I('pin')} ${esc(zona)}</span>`:''}<span class="eb">COSTA RICA · ${biz.length} NEGOCIOS</span><h1>Negocios ticos,<br><span class="ac">cerca de ti.</span></h1><div class="hbt"><button class="cta" onclick="document.getElementById('neg').scrollIntoView({behavior:'smooth'})">Explorar negocios ${I('arrow')}</button><button type="button" data-inst>Instalar app</button></div></div>
+  A.innerHTML=`<div class="hero fade">${zona?`<span class="loc" onclick="setZona()">${I('pin')} ${esc(zona)}</span>`:''}<span class="eb">COSTA RICA · ${biz.length} NEGOCIOS</span><h1>Negocios ticos,<br><span class="ac">cerca de ti.</span></h1><p class="s">Descubre, sigue y contacta emprendimientos ticos. Gratis para empezar.</p><div class="hbt"><button class="cta" onclick="document.getElementById('neg').scrollIntoView({behavior:'smooth'})">Explorar negocios ${I('arrow')}</button><button type="button" class="cta ol cta-owner" onclick="go('publicar')">Registrar mi negocio</button></div><div class="trust">${biz.length?`<span><b>${biz.length}</b> ${biz.length==1?'negocio':'negocios'}</span>`:''}<span><b>${PROVS.length}</b> provincias</span><span><b>Gratis</b> para publicar</span></div></div>
   <div class="sb"><span class="si" role="button" aria-label="Buscar" onclick="goSearch()">${I('search')}</span><input id="q" type="search" enterkeyhint="search" placeholder="Buscar negocio o lugar" value="${esc(q)}"><span class="tg" onclick="setZona()">${I('target')} <b>Mi zona</b></span></div>
   <div class="sec sec--dest" id="dest"><h2><span class="ey">ESTA SEMANA</span>Destacados</h2>${FT.length?`<a onclick="goSec('dest')">Ver todos →</a>`:''}</div>
   <div class="fr fr--dest" data-auto>${FT.map(featCard).join('')}</div>
@@ -3376,8 +3406,8 @@ const IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent||'');
 const IS_APP=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
 let instPrompt=null,instTab=IS_IOS?'ios':'android';
 const refreshInst=()=>{const el=document.getElementById('instBox');if(el)el.outerHTML=installCard()};
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();instPrompt=e;refreshInst()});
-addEventListener('appinstalled',()=>{instPrompt=null;refreshInst()});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instPrompt=e;window.__hasInstPrompt=true;refreshInst()});
+addEventListener('appinstalled',()=>{instPrompt=null;window.__hasInstPrompt=false;refreshInst()});
 window.instTab_=t=>{instTab=t;refreshInst()};
 window.doInstall=async()=>{if(!instPrompt)return;instPrompt.prompt();try{await instPrompt.userChoice}catch(e){}instPrompt=null;refreshInst()};
 if(IS_APP)document.documentElement.setAttribute('data-app','');
@@ -3521,6 +3551,32 @@ window.toast=(m,err)=>{let t=document.getElementById('toast');if(!t){t=document.
  addEventListener('touchend',()=>{if(!act)return;act=false;const p=dy*.55;if(p>=56){busy=true;ptr.classList.add('on','load');ptr.style.transform='translate(-50%,-20%)';(window.refreshApp?window.refreshApp():Promise.resolve()).finally(()=>{busy=false;hide()})}else hide()},{passive:true});
 })();
 window.refreshApp=async()=>{try{toast('Actualizando…');await load();render();toast('Listo')}catch(e){toast('No se pudo actualizar. Revisa tu conexión.',true)}};
+
+/* ===== 25c · Banner de instalación (solo web móvil, nunca en app) ===== */
+(()=>{
+ try{
+  if(document.documentElement.hasAttribute('data-app'))return;
+  if(!matchMedia('(max-width:768px)').matches)return;
+  if(!matchMedia('(pointer:coarse)').matches)return;
+  if(localStorage.getItem('acr_install_dismiss')==='1')return;
+ }catch(e){return}
+ const bar=document.createElement('div');
+ bar.id='instbar';
+ bar.setAttribute('role','dialog');
+ bar.setAttribute('aria-label','Instalar AnunciateCR');
+ bar.innerHTML='<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div><div class="tx"><b>Instala AnunciateCR</b><span>Úsala como app desde tu pantalla de inicio.</span></div><button type="button" class="goi">Instalar</button><button type="button" class="x" aria-label="Cerrar">×</button>';
+ const kill=()=>{try{localStorage.setItem('acr_install_dismiss','1')}catch(e){};try{bar.classList.remove('on')}catch(e){};setTimeout(()=>{try{bar.remove()}catch(e){}},320)};
+ bar.querySelector('.x').onclick=kill;
+ bar.querySelector('.goi').onclick=()=>{
+  try{if(window.__hasInstPrompt&&typeof window.doInstall==='function'){window.doInstall();return}}catch(e){}
+  try{toast('Abre el menú del navegador y elige "Instalar app" o "Añadir a pantalla de inicio".')}catch(e){}
+  const el=document.getElementById('instBox');
+  if(el)try{el.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+ };
+ try{document.body.appendChild(bar)}catch(e){return}
+ setTimeout(()=>{try{if(document.body.contains(bar)&&!document.documentElement.hasAttribute('data-app'))bar.classList.add('on')}catch(e){}},2600);
+ addEventListener('appinstalled',()=>{try{localStorage.setItem('acr_install_dismiss','1')}catch(e){};try{bar.remove()}catch(e){}});
+})();
 const admRun=async(fn,msg)=>{try{await fn();await load();render();toast(msg)}catch(e){toast('No se pudo guardar: '+(e.message||e),true)}};
 window.apr=async bid=>{if(!isAdmin())return;const b=bzA(bid);return admRun(()=>db.upd('businesses',bid,{status:'approved',approvedAt:Date.now(),rejectReason:''}),`Negocio "${b.name}" aprobado y publicado`)};
 window.rej=async bid=>{if(!isAdmin())return;const b=bzA(bid),r=prompt('Motivo del rechazo (el negocio lo verá):','');if(r===null)return;return admRun(()=>db.upd('businesses',bid,{status:'rejected',rejectReason:r||'Revisa tus datos y vuelve a enviar la solicitud.'}),`Solicitud de "${b.name}" rechazada`)};
