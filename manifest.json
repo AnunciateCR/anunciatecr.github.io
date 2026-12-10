@@ -1,14 +1,19 @@
 {
+  "id": "./",
   "name": "AnunciateCR",
   "short_name": "AnunciateCR",
   "description": "Descubre, sigue y contacta negocios ticos cerca de ti.",
   "lang": "es-CR",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#0A1322",
   "theme_color": "#0A1322",
+  "categories": ["business", "shopping", "social"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icon-192.png",
@@ -27,6 +32,36 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Inicio",
+      "short_name": "Inicio",
+      "description": "Explorar negocios ticos",
+      "url": "./",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Publicar negocio",
+      "short_name": "Publicar",
+      "description": "Registrar mi negocio gratis",
+      "url": "./#/publicar",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Mis guardados",
+      "short_name": "Guardados",
+      "description": "Negocios que sigo",
+      "url": "./#/siguiendo",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Mi perfil",
+      "short_name": "Perfil",
+      "description": "Mi cuenta y mis publicaciones",
+      "url": "./#/perfil",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

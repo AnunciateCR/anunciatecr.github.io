@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0A1322">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AnunciateCR"><meta name="description" content="Descubre, sigue y contacta negocios ticos cerca de ti."><meta property="og:title" content="AnunciateCR | Negocios ticos cerca de ti"><meta property="og:description" content="Descubre, sigue y contacta negocios ticos cerca de ti.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AnunciateCR"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="color-scheme" content="dark"><meta name="format-detection" content="telephone=no"><meta name="description" content="Descubre, sigue y contacta negocios ticos cerca de ti."><meta property="og:title" content="AnunciateCR | Negocios ticos cerca de ti"><meta property="og:description" content="Descubre, sigue y contacta negocios ticos cerca de ti.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Crect%20width%3D%2724%27%20height%3D%2724%27%20rx%3D%276%27%20fill%3D%27%231E293B%27/%3E%3Cpath%20d%3D%27M5%2011v2a1%201%200%200%200%201%201h2l4%203.5V6.5L8%2010H6a1%201%200%200%200-1%201z%27%20fill%3D%27%23EA580C%27/%3E%3Cpath%20d%3D%27M15.5%209a4%204%200%200%201%200%206%27%20stroke%3D%27%23EA580C%27%20stroke-width%3D%271.8%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E">
 <title>AnunciateCR 🇨🇷 Negocios ticos cerca de ti</title>
 <link rel="canonical" href="https://anunciatecr.com/">
@@ -2517,10 +2517,45 @@ main.w:not(.narrow) .zrow.on span{color:var(--orange)!important}
   main.w:not(.narrow) .fc--dest,
   main.w:not(.narrow) .fc--dest:hover{transition:none!important;transform:none!important;box-shadow:none!important}
 }
+
+/* ===== 25 · Shell de app móvil (solo instalada) ===== */
+#splash{display:none}
+html[data-app] #splash{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 0%,#12233d 0%,#0A1322 62%)}
+html[data-app] #splash.out{opacity:0;pointer-events:none;transition:opacity .4s ease}
+#splash .spl{display:flex;flex-direction:column;align-items:center;gap:6px;color:#E8EEF7;font-family:var(--ff-body,system-ui,sans-serif)}
+#splash .spl svg{width:64px;height:64px;filter:drop-shadow(0 10px 24px rgba(242,105,29,.35));animation:splPulse 1.6s ease-in-out infinite}
+#splash .spl b{font-size:22px;font-weight:800;letter-spacing:.2px}
+#splash .spl span{font-size:11px;color:#B6C1D6;letter-spacing:2px;text-transform:uppercase}
+@keyframes splPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.92);opacity:.72}}
+html.lite #splash .spl svg{animation:none}
+
+@media(max-width:768px){
+  html{-webkit-tap-highlight-color:transparent}
+  html[data-app] body{overscroll-behavior-y:contain}
+  nav#nav a,header .ib,header .logo,nav#nav a.pub{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  nav#nav a{transition:transform .12s ease,background .15s ease,color .15s ease}
+}
+@media(max-width:768px) and (hover:none),(max-width:768px) and (pointer:coarse){
+  nav#nav a:active{transform:scale(.9)}
+  nav#nav a.on{box-shadow:inset 0 0 0 1px rgba(242,105,29,.28)}
+  .bc:active,.fc:active,.zrow:active,.pln:active{filter:brightness(.95)}
+}
+/* Indicador de pull-to-refresh (app instalada) */
+#ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));transform:translate(-50%,-140%);z-index:100001;width:38px;height:38px;border-radius:50%;display:none;place-items:center;background:rgba(16,29,49,.94);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 26px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:transform .18s ease,opacity .18s ease}
+html[data-app] #ptr{display:grid}
+#ptr.on{opacity:1}
+#ptr svg{width:20px;height:20px;stroke:var(--orange);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ptr.load svg{animation:ptrSpin .8s linear infinite}
+@keyframes ptrSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+  #splash .spl svg,#ptr.load svg{animation:none!important}
+  #ptr{transition:none!important}
+}
 </style>
-<script>try{if((navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||/[?&]lite=1/.test(location.search))document.documentElement.classList.add('lite')}catch(e){}</script>
+<script>try{var _ist=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(_ist)document.documentElement.setAttribute('data-app','');if((navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||/[?&]lite=1/.test(location.search))document.documentElement.classList.add('lite')}catch(e){}</script>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="spl"><svg viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l6 4V5L6 9H4a1 1 0 0 0-1 1z" fill="#F2691D"/><path d="M15 8.5a4.5 4.5 0 0 1 0 7M18 6a8 8 0 0 1 0 12" fill="none" stroke="#F2691D" stroke-width="2" stroke-linecap="round"/></svg><b>AnunciateCR</b><span>Costa Rica</span></div></div>
 <div id="bgart" aria-hidden="true">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="bg-sg"><stop offset="0" stop-color="#ffd9bf" stop-opacity=".95"/><stop offset="1" stop-color="#ffd9bf" stop-opacity="0"/></radialGradient>
@@ -2848,7 +2883,7 @@ function autoCar(){carTs.forEach(clearInterval);carTs=[];if(!AUTO_CARRUSEL||matc
   if(pdots?.length){const step=()=>(r.children[0]?.offsetWidth||300)+gap;pdots.forEach((d,i)=>d.addEventListener('click',()=>{hold=Date.now()+6000;r.scrollTo({left:i*step(),behavior:'smooth'})}));const pdup=()=>{const cw=r.children[0]?.offsetWidth||300,ix=Math.min(pdots.length-1,Math.floor(r.scrollLeft/(cw+gap)));pdots.forEach((d,i)=>d.classList.toggle('on',i===ix));};r.addEventListener('scroll',()=>requestAnimationFrame(pdup),{passive:true});requestAnimationFrame(pdup);}
   carTs.push(setInterval(()=>{if(view!='inicio'||!r.isConnected||document.hidden||Date.now()<hold)return;requestAnimationFrame(()=>{if(!r.isConnected)return;const w=(r.children[0]?.offsetWidth||300)+gap;
    if(r.scrollLeft+r.clientWidth>=r.scrollWidth-6)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:w,behavior:'smooth'})})},AUTO_MS+(n?800:0)))})}
-function render(){render0();window.__rendered=true;updHeader();updBell();autoplay();autoCar()}
+function render(){render0();window.__rendered=true;updHeader();updBell();autoplay();autoCar();if(!window.__splashDone){window.__splashDone=true;const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),460)}}}
 function render0(){
  if(view!='negocio')document.title='AnunciateCR 🇨🇷 Negocios ticos cerca de ti';
  navr();const A=$('app');A.className='w'+((view=='inicio'||view=='siguiendo')?'':' narrow');
@@ -3369,6 +3404,28 @@ window.admFl=k=>{admF=k;render()};
 window.admS=v=>{admQ=v;const q=nrm(v);document.querySelectorAll('.arc').forEach(e=>{e.style.display=!q||e.dataset.n.includes(q)?'block':'none'})};
 const fdt=t=>new Date(t).toLocaleDateString('es-CR');
 window.toast=(m,err)=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}clearTimeout(t._h);t.className=err?'err':'';t.innerHTML='<i>'+(err?'!':'✓')+'</i><span></span>';t.lastChild.textContent=m;void t.offsetWidth;t.classList.add('on');t._h=setTimeout(()=>t.classList.remove('on'),4200)};
+
+/* ===== 25b · UX de app: hápticos, conexión y pull-to-refresh ===== */
+(()=>{
+ const coarse=()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}};
+ const reduce=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+ addEventListener('pointerdown',e=>{const a=e.target.closest&&e.target.closest('nav#nav a');if(!a||!coarse())return;try{if(navigator.vibrate&&!reduce())navigator.vibrate(8)}catch(_){}} ,{passive:true});
+ addEventListener('offline',()=>{try{toast('Sin conexión. Revisa tu internet.',true)}catch(e){}});
+ addEventListener('online',()=>{try{toast('Conexión restablecida')}catch(e){}});
+ setTimeout(()=>{if(window.__splashDone)return;window.__splashDone=true;const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),460)}},12000);
+ if(!document.documentElement.hasAttribute('data-app'))return;
+ const ptr=document.createElement('div');ptr.id='ptr';ptr.setAttribute('aria-hidden','true');
+ ptr.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1M5.6 18.4l2.1-2.1M18.4 18.4l-2.1-2.1"/></svg>';
+ document.body.appendChild(ptr);
+ let sy=0,dy=0,act=false,busy=false;
+ const blocked=t=>!!(t&&t.closest&&t.closest('nav#nav,.row,.fr,.bcar,.plr,.sadi,.ps,.pfgrid,.adc,#rsheet,#csheet,.binfo,.pvi'));
+ const show=p=>{ptr.classList.add('on');ptr.style.transform='translate(-50%,'+(-140+p)+'%)'};
+ const hide=()=>{ptr.classList.remove('on','load');ptr.style.transform='translate(-50%,-140%)'};
+ addEventListener('touchstart',e=>{if(busy||e.touches.length!==1)return;if((window.scrollY||document.documentElement.scrollTop||0)>0)return;if(blocked(e.target))return;sy=e.touches[0].clientY;dy=0;act=true},{passive:true});
+ addEventListener('touchmove',e=>{if(!act)return;const y=e.touches[0].clientY;dy=y-sy;if(dy<=0){hide();return}if((window.scrollY||document.documentElement.scrollTop||0)>0){act=false;hide();return}const p=Math.min(70,dy*.55);if(p>6)show(p)},{passive:true});
+ addEventListener('touchend',()=>{if(!act)return;act=false;const p=dy*.55;if(p>=56){busy=true;ptr.classList.add('on','load');ptr.style.transform='translate(-50%,-20%)';(window.refreshApp?window.refreshApp():Promise.resolve()).finally(()=>{busy=false;hide()})}else hide()},{passive:true});
+})();
+window.refreshApp=async()=>{try{toast('Actualizando…');await load();render();toast('Listo')}catch(e){toast('No se pudo actualizar. Revisa tu conexión.',true)}};
 const admRun=async(fn,msg)=>{try{await fn();await load();render();toast(msg)}catch(e){toast('No se pudo guardar: '+(e.message||e),true)}};
 window.apr=async bid=>{if(!isAdmin())return;const b=bzA(bid);return admRun(()=>db.upd('businesses',bid,{status:'approved',approvedAt:Date.now(),rejectReason:''}),`Negocio "${b.name}" aprobado y publicado`)};
 window.rej=async bid=>{if(!isAdmin())return;const b=bzA(bid),r=prompt('Motivo del rechazo (el negocio lo verá):','');if(r===null)return;return admRun(()=>db.upd('businesses',bid,{status:'rejected',rejectReason:r||'Revisa tus datos y vuelve a enviar la solicitud.'}),`Solicitud de "${b.name}" rechazada`)};
