@@ -16,14 +16,16 @@ async function tokensDe(uids) {
   return out;
 }
 
-async function enviar(uids, title, body) {
+async function enviar(uids, title, body, link) {
   const tokens = await tokensDe(uids);
+  const url = link || SITE;
   for (let i = 0; i < tokens.length; i += 500) {
     const lote = tokens.slice(i, i + 500);
     const r = await admin.messaging().sendEachForMulticast({
       tokens: lote,
       notification: { title, body },
-      webpush: { fcmOptions: { link: SITE }, notification: { icon: SITE + 'icon-192.png' } }
+      data: { link: url },
+      webpush: { fcmOptions: { link: url }, notification: { icon: SITE + 'icon-192.png' } }
     });
     await Promise.all(r.responses.map((x, k) =>
       (!x.success && /not-registered|invalid-registration/.test(x.error?.code || ''))
@@ -65,7 +67,7 @@ async function enviar(uids, title, body) {
       title = 'Novedades en tu negocio';
       body = `Tienes ${lista.length} interacciones nuevas. Entra a ver.`;
     }
-    await enviar([owner], title, body);
+    await enviar([owner], title, body, SITE + '#/perfil');
   }
 
   // 2) Novedades del administrador (van a todos los comercios aprobados)
@@ -78,6 +80,29 @@ async function enviar(uids, title, body) {
     await enviar(negs.docs.map(x => x.data().owner), a.t || 'Novedad de AnunciateCR', (a.d || '').slice(0, 120));
   }
 
-  await stRef.set({ lastTs: ahora, sent: [...yaEnviados, ...nuevos].slice(-500) });
+  // 3) Publicaciones nuevas: avisar a quienes siguen ese negocio (excepto al dueño)
+  const ps = await db.collection('posts').where('ts', '>', desde).get();
+  const porBid = {};
+  ps.forEach(d => {
+    if (yaEnviados.has('p' + d.id)) return;
+    nuevos.push('p' + d.id);
+    (porBid[d.data().bid] = porBid[d.data().bid] || []).push(d.data());
+  });
+  for (const [bid, lista] of Object.entries(porBid)) {
+    if (!bid) continue;
+    const b = await db.doc('businesses/' + bid).get();
+    if (!b.exists || (b.data().status || 'approved') !== 'approved') continue;
+    const seguidores = await db.collection('users').where('following', 'array-contains', bid).get();
+    const uids = seguidores.docs.map(x => x.id).filter(u => u !== b.data().owner);
+    if (!uids.length) continue;
+    const nombre = b.data().name || 'Un negocio que sigues';
+    const title = `Nueva publicación de ${nombre}`;
+    const body = lista.length === 1
+      ? (lista[0].text || 'Publicó contenido nuevo. ¡Échale un vistazo!').slice(0, 110)
+      : `${nombre} publicó ${lista.length} veces. Entra a ver las novedades.`;
+    await enviar(uids, title, body, SITE + '#/negocio/' + bid);
+  }
+
+  await stRef.set({ lastTs: ahora, sent: [...yaEnviados, ...nuevos].slice(-2000) });
   console.log('Listo. Interacciones y novedades nuevas:', nuevos.length);
 })().catch(e => { console.error(e); process.exit(1); });

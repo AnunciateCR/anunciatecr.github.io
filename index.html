@@ -2951,7 +2951,7 @@ function bizView(b,own){
  const pins=(b.pins||[]).filter(id=>mine.some(p=>p.id==id)),PINI='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 4H7l3-4z"/></svg>';
  const srt=l=>[...pins.map(id=>l.find(p=>p.id==id)).filter(Boolean),...l.filter(p=>!pins.includes(p.id))];
  const tile=p=>{const pn=pins.includes(p.id),im=safeImg(p.img||thumbOf(p)||''),np=pimgs(p).length;return`<div class="pft" onclick="openPost('${p.id}')">${pn?`<em class="pfpin">${PINI} Fijado</em>`:''}${im?`<img loading="lazy" decoding="async" src="${im}" alt="">`:`<span class="pftx">${esc((p.text||'').slice(0,70))}</span>`}${p.oferta?'<em class="pfof">Oferta</em>':''}${p.video?`<i class="pfv">▶ ${fmtDur(p.dur)}</i>`:(np>1?`<b class="pfn">${PHI} ${np}</b>`:'')}${own?`<button class="pfpb ${pn?'on':''}" aria-label="${pn?'Quitar de fijadas':'Fijar en mi perfil'}" onclick="pinPost(event,'${p.id}')">${PINI}</button>`:''}</div>`};
- const grid=l=>l.length?`<div class="pfgrid">${srt(l).map(tile).join('')}</div>`:'<p class="mu" style="padding:6px 2px">Aún sin publicaciones.</p>';
+ const grid=l=>l.length?`<div class="pfgrid">${srt(l).map(tile).join('')}</div>`:own?emptyH('Aún sin publicaciones','Publica tu primera foto, video u oferta para que los clientes te encuentren.',`<button class="cta" onclick="go('publicar')">Publicar ahora</button>`):emptyH('Aún sin publicaciones','Este negocio todavía no ha compartido contenido.');
  const calC=`<div class="card"><div style="font-size:36px;font-weight:800">${n?rtg(b).toFixed(1):'—'} <span class="mu" style="font-size:14px;font-weight:500">${n?`(${n} calificaciones)`:'Aún sin calificaciones'}</span></div>${own?'':`<div class="mu">${myr?'Tu calificación:':'Toca las estrellas para calificar:'}</div>${star}`}</div>`;
  const resC=`<div class="card" style="margin-top:10px">${own?'':`<textarea id="rt" rows="2" maxlength="400" placeholder="Cuenta tu experiencia (elige tus estrellas arriba)"></textarea><button class="btn" onclick="sendR('${b.id}')">Publicar reseña</button>`}<div id="rvl"></div></div>`;
  const body=ptab=='res'||ptab=='cal'?calC+resC
@@ -3023,7 +3023,7 @@ function render0(){
   const list=f.slice().sort((a,b)=>(isFeat(b)-isFeat(a))||(rtg(b)-rtg(a)));
   const renderDir=function(){const qq=q,mm=b=>!qq.trim()||nrm(b.name+' '+b.cat+' '+b.loc+' '+b.desc).includes(nrm(qq))||catsOfQ(qq).includes(b.cat);
    const l=biz.filter(b=>(cat=='Todos'||b.cat==cat)&&mm(b)&&(!zona||(isProv?provOf(b)==zona:b.loc.toLowerCase().includes(zona.toLowerCase())))).sort((a,b)=>(isFeat(b)-isFeat(a))||(rtg(b)-rtg(a)));
-   const D=document.querySelector('[data-dir]');if(D)D.innerHTML=l.length?bizList(l):(biz.length?emptyH('Sin resultados','Prueba con otra categoría o búsqueda.'):emptyH('Aún no hay negocios aquí','Sé el primero en publicar en tu zona.',`<button class="cta" onclick="go('publicar')">Registrar mi negocio</button>`))};
+   const D=document.querySelector('[data-dir]');if(D)D.innerHTML=l.length?bizList(l):(biz.length?emptyH('Sin resultados','Prueba con otra categoría o zona.',`<button class="cta" onclick="go('inicio')">Ver todos los negocios</button>`):emptyH('Aún no hay negocios aquí','Sé el primero en publicar en tu zona.',`<button class="cta" onclick="go('publicar')">Registrar mi negocio</button>`))};
   const G=guides.filter(g=>g.video&&gvid(g.video));
   const promo=`<div class="promo" onclick="go('destacar')">${I('flame')}<b>Tu negocio aquí</b><p>Destácate y consigue más clientes en tu zona.</p><p style=\"margin-top:6px;font-weight:700;color:#FDBA74\">Fin de semana ${PRECIOS.destacado2} · 7 días ${PRECIOS.destacado7}</p></div>`;
   A.innerHTML=`<div class="hero fade">${zona?`<span class="loc" onclick="setZona()">${I('pin')} ${esc(zona)}</span>`:''}<span class="eb">COSTA RICA · ${biz.length} NEGOCIOS</span><h1>Negocios ticos,<br><span class="ac">cerca de ti.</span></h1><p class="s">Descubre, sigue y contacta emprendimientos ticos. Gratis para empezar.</p><div class="hbt"><button class="cta" onclick="document.getElementById('neg').scrollIntoView({behavior:'smooth'})">Explorar negocios ${I('arrow')}</button><button type="button" class="cta ol cta-owner" onclick="go('publicar')">Registrar mi negocio</button></div><div class="trust">${biz.length?`<span><b>${biz.length}</b> ${biz.length==1?'negocio':'negocios'}</span>`:''}<span><b>${PROVS.length}</b> provincias</span><span><b>Gratis</b> para publicar</span></div></div>
@@ -3032,7 +3032,7 @@ function render0(){
   <div class="fr fr--dest" data-auto>${FT.map(featCard).join('')}</div>
   <div class="sec"><h2><span class="ey">DIRECTORIO</span>Todos los negocios</h2></div>
   <div class="cw"><span style="font:600 14px var(--ff-body);color:var(--ink);margin-right:8px">Categorías</span><button class="car l" aria-label="Anterior" onclick="catGo(-1)">‹</button><div class="row cats">${['Todos',...CATS.map(c=>c[1])].map(c=>{const k=CC[c]||CC.Todos;return`<div class="cc ${c==cat?'on':''} ${c=='Todos'?'todos':''}" style="--s:${k[0]};--t:${k[1]};--d:${k[2]}" role="presentation"><em><svg viewBox="0 0 24 24">${CI[c]||CI.Todos}</svg></em>${c=='Todos'?'Para ti':c}</div>`}).join('')}</div><button class="car r" aria-label="Siguiente" onclick="catGo(1)">›</button><a onclick="openCats()">Ver todas ›</a></div>
-  <div id="neg"></div><div data-dir>${list.length?bizList(list):(biz.length?emptyH('Sin resultados','Prueba con otra categoría o búsqueda.'):emptyH('Aún no hay negocios aquí','Sé el primero en publicar en tu zona.',`<button class="cta" onclick="go('publicar')">Registrar mi negocio</button>`))}</div>
+  <div id="neg"></div><div data-dir>${list.length?bizList(list):(biz.length?emptyH('Sin resultados','Prueba con otra categoría o zona.',`<button class="cta" onclick="go('inicio')">Ver todos los negocios</button>`):emptyH('Aún no hay negocios aquí','Sé el primero en publicar en tu zona.',`<button class="cta" onclick="go('publicar')">Registrar mi negocio</button>`))}</div>
   ${siteAds()}
   <div class="sec"><h2><span class="ey">EXPLORA</span>Por zona</h2>${zona?`<a data-p="" onclick="setZona()">Limpiar filtro ›</a>`:`<a onclick="setZona()">Mi zona ›</a>`}</div>
   <div class="zones">${PROVS.map(p=>{const n=biz.filter(b=>provOf(b)==p).length;return`<div class="zrow ${zona==p?'on':''}" data-p="${p}" onclick="setZona()"><b>${esc(p)}</b><span>${n?n+' '+(n==1?'negocio':'negocios'):'Aún sin publicaciones'} ›</span></div>`}).join('')}</div>
@@ -3059,7 +3059,8 @@ function render0(){
  else if(view=='siguiendo'){
   if(!me){A.innerHTML=`<h1>Guardados</h1><p class="s">Inicia sesión para ver las novedades de los negocios que sigues.</p><button class="btn" onclick="go('perfil')">Iniciar sesión</button>`;return}
   const fp=posts.filter(p=>myFollow.includes(p.bid));
-  A.innerHTML=`<h1>Guardados</h1><p class="s">Nuevas publicaciones de los negocios que sigues.</p><div class="gridp">${fp.map(postCard).join('')||'<p class="mu">Aún no sigues negocios (o no han publicado). Explora en Inicio.</p>'}</div>`;
+  const pushNote=canPush()&&Notification.permission!='granted'&&Notification.permission!='denied'?`<div class="card" style="margin:12px 0 4px;padding:12px"><b style="font-size:14px">Recibe avisos en tu celular</b><p class="mu" style="margin:4px 0 8px;font-size:13px">Te avisamos cuando un negocio que sigues publique algo nuevo, aunque no tengas la app abierta.</p><button class="btn" style="min-height:40px" onclick="enablePush()">Activar avisos</button></div>`:'';
+  A.innerHTML=`<h1>Guardados</h1><p class="s">Nuevas publicaciones de los negocios que sigues.</p>${fp.length?`<div class="gridp">${fp.map(postCard).join('')}</div>`:myFollow.length?emptyH('Sin novedades todavía','Los negocios que sigues aún no han publicado. Vuelve pronto.',`<button class="cta" onclick="go('inicio')">Explorar negocios</button>`):emptyH('Aún no sigues negocios','Guarda negocios con el corazón y verás aquí sus novedades.',`<button class="cta" onclick="go('inicio')">Explorar negocios</button>`)}${pushNote}`;
  }
  else if(view=='perfil'){
   if(me){const mine=allBiz.find(b=>b.owner==me.uid);if(mine)loadBizPosts(mine.id);
@@ -3392,13 +3393,18 @@ addEventListener('resize',mSched);
 const VAPID_KEY='BJcR-Kz902BHM76oUSO-7CXek3-owiXBvKrYN3XVH2mZVm_3VysQrl3Jj8RoeK_4Uo7tZj4Vh6IxZYfXwsYMCzU';
 const canPush=()=>!!VAPID_KEY&&'Notification' in window&&'serviceWorker' in navigator&&'PushManager' in window&&!!window.__fbapp;
 window.enablePush=async()=>{try{
+ if(!me){toast('Inicia sesión primero para activar los avisos',true);return}
  if(!canPush()){toast('Para recibir avisos instala primero la app en tu celular',true);return}
+ if(Notification.permission=='denied'){toast('Los avisos están bloqueados. Actívalos en los ajustes del navegador.',true);return}
  if(await Notification.requestPermission()!='granted'){toast('No se activaron los avisos. Puedes permitirlos en los ajustes del celular.',true);return}
- const {getMessaging,getToken}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
+ const {getMessaging,getToken,onMessage}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js');
  const reg=await navigator.serviceWorker.register('firebase-messaging-sw.js',{scope:'./firebase-cloud-messaging-push-scope'});
- const tk=await getToken(getMessaging(window.__fbapp),{vapidKey:VAPID_KEY,serviceWorkerRegistration:reg});
+ const msg=getMessaging(window.__fbapp);
+ const tk=await getToken(msg,{vapidKey:VAPID_KEY,serviceWorkerRegistration:reg});
  if(!tk)throw new Error('sin token');
  await db.set('pushTokens',tk,{uid:me.uid,ts:Date.now()});
+ /* Con la app abierta, Firebase no muestra el aviso solo: lo anunciamos aquí y refrescamos la campanita */
+ if(!window.__pushHeard){window.__pushHeard=true;try{onMessage(msg,p=>{try{const t=(p.notification&&p.notification.title)||(p.data&&p.data.title)||'AnunciateCR',b=(p.notification&&p.notification.body)||(p.data&&p.data.body)||'';toast(b?t+': '+b:t);updBell()}catch(e){}})}catch(e){}}
  toast('Listo: recibirás avisos en este celular');closeSheet()}catch(e){console.error('push',e);toast('No se pudieron activar los avisos',true)}};
 
 /* ===== INSTALAR COMO APP ===== */
@@ -3447,10 +3453,11 @@ const evRow=(e,prev)=>{const un=(e.ts||0)>prev,p=posts.find(x=>x.id==e.pid),sn=p
 const bellBody=prev=>{
  if(!me)return`<p class="mu" style="margin:6px 0 14px">Crea tu cuenta para seguir negocios y recibir aquí sus novedades.</p><button class="btn" style="width:100%" onclick="closeSheet();go('perfil')">Crear cuenta o entrar</button>`;
  const m=myBiz();let h='';
- if(m&&canPush()&&Notification.permission!='granted')h+=`<div class="card" style="margin:8px 0 4px;padding:12px"><b style="font-size:14px">Recibe avisos en tu celular</b><p class="mu" style="margin:4px 0 8px;font-size:13px">Te avisamos cuando alguien dé me gusta, comente o te siga, aunque no tengas la app abierta.</p><button class="btn" style="min-height:40px" onclick="enablePush()">Activar avisos</button></div>`;
+ if(canPush()&&Notification.permission=='denied')h+=`<p class="mu" style="margin:8px 0 4px;font-size:13px">Los avisos están bloqueados para este sitio. Actívalos en los ajustes del navegador para recibirlos en tu celular.</p>`;
+ if(canPush()&&Notification.permission!='granted'&&Notification.permission!='denied')h+=`<div class="card" style="margin:8px 0 4px;padding:12px"><b style="font-size:14px">Recibe avisos en tu celular</b><p class="mu" style="margin:4px 0 8px;font-size:13px">${m?'Te avisamos cuando alguien dé me gusta, comente o te siga':myFollow.length?'Te avisamos cuando un negocio que sigues publique algo nuevo':'Te avisamos de las novedades de AnunciateCR'}, aunque no tengas la app abierta.</p><button class="btn" style="min-height:40px" onclick="enablePush()">Activar avisos</button></div>`;
  if(m&&annList().length)h+=`<div class="mu" style="margin:10px 0 4px;font-weight:700">Novedades de AnunciateCR</div>`+annList().map(a=>`<div class="ni${(a.ts||0)>prev?' un':''}" style="cursor:default"><div class="av" style="width:44px;height:44px;flex:none;display:grid;place-items:center;font-size:22px;background:#334155">${I('bell')}</div><div style="min-width:0;flex:1"><b style="font-size:14px">${esc(a.t)}</b><div style="font-size:13px;line-height:1.4;margin-top:2px">${esc(a.d)}</div>${(a.imgs||[]).length?`<div class="thw">${a.imgs.map(d=>`<div class="tbx"><img loading="lazy" decoding="async" src="${safeImg(d)}" alt=""></div>`).join('')}</div>`:''}<div class="mu" style="font-size:12px;margin-top:2px">${ago(a.ts)}</div></div>${(a.ts||0)>prev?'<i class="nd"></i>':''}</div>`).join('');
  if(m){const ev=evList();h+=`<div class="mu" style="margin:10px 0 4px;font-weight:700">Interacciones en tu negocio</div>`+(ev.length?ev.map(e=>evRow(e,prev)).join(''):`<p class="mu" style="margin:4px 0 10px">Aún no hay interacciones. Cuando alguien le dé me gusta, comente o te siga, lo verás aquí.</p>`)}
- if(!myFollow.length){if(!m)h+=`<p class="mu" style="margin:6px 0 14px">Aún no sigues ningún negocio. Sigue negocios y verás aquí cuando publiquen algo nuevo.</p><button class="btn" style="width:100%" onclick="closeSheet();go('inicio')">Explorar negocios</button>`}
+ if(!myFollow.length){if(!m)h+=emptyH('Aún no sigues negocios','Sigue negocios y verás aquí cuando publiquen algo nuevo.',`<button class="cta" onclick="closeSheet();go('inicio')">Explorar negocios</button>`)}
  else{const L=notifList();if(m)h+=`<div class="mu" style="margin:14px 0 4px;font-weight:700">Novedades de los negocios que sigues</div>`;
   h+=L.length?L.map(p=>{const b=biz.find(x=>x.id==p.bid)||{},un=(p.ts||0)>prev;return`<div class="ni${un?' un':''}" onclick="goNotif('${b.id}')"><div class="av" style="width:44px;height:44px;flex:none">${avt(b)}</div><div style="min-width:0;flex:1"><b>${esc(b.name||'')}</b> <span class="mu">publicó</span><div style="font-size:13px;line-height:1.35;margin-top:2px">${esc((p.text||'').slice(0,90))}</div><div class="mu" style="font-size:12px;margin-top:2px">${ago(p.ts)}</div></div>${un?'<i class="nd"></i>':''}</div>`}).join(''):'<p class="mu" style="margin:6px 0 4px">Todavía no hay novedades de los negocios que sigues.</p>'}
  return h};

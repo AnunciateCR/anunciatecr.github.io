@@ -12,8 +12,13 @@ firebase.initializeApp({
 firebase.messaging(); // Firebase muestra solo la notificación cuando la app está cerrada
 self.addEventListener('notificationclick', e => {
   e.notification.close();
+  const url = (e.notification.data && e.notification.data.link) || e.notification.link || '/';
   e.waitUntil(clients.matchAll({type:'window', includeUncontrolled:true}).then(list => {
-    for (const c of list) if ('focus' in c) return c.focus();
-    return clients.openWindow('/');
+    for (const c of list) {
+      if (!('focus' in c)) continue;
+      const go = ('navigate' in c) ? c.navigate(url).catch(() => {}) : Promise.resolve();
+      return go.then(() => c.focus());
+    }
+    return clients.openWindow(url);
   }));
 });
