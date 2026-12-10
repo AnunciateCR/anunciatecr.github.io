@@ -2551,6 +2551,101 @@ html[data-app] #ptr{display:grid}
   #splash .spl svg,#ptr.load svg{animation:none!important}
   #ptr{transition:none!important}
 }
+
+/* ===== 26 · Piel nativa de la app instalada (solo html[data-app], móvil) =====
+   Escala compacta, barra superior y nav inferiores tipo app. No afecta web. */
+@keyframes appViewIn{from{opacity:0}to{opacity:1}}
+@media(max-width:768px){
+  /* Escala tipográfica compacta */
+  html[data-app] body{font-size:14px}
+  html[data-app] #app{font-size:14px}
+  html[data-app] #app h1{font-size:21px!important;line-height:1.18!important;margin:12px 0 4px!important}
+  html[data-app] #app h2{font-size:15px!important}
+  html[data-app] #app p.s{font-size:13px!important}
+  html[data-app] #app .mu{font-size:12.5px!important}
+
+  /* Barra superior compacta + espacio para la barra de estado (notch) */
+  html[data-app] header{
+    padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px!important;
+    max-width:100%!important
+  }
+  html[data-app] header .logo{font-size:18px!important}
+  html[data-app] header .logo small,
+  html[data-app] header .logo .flg{display:none!important}
+  html[data-app] header .logo .lg>svg{width:21px!important;height:21px!important}
+  html[data-app] header .ib{width:38px!important;height:38px!important;font-size:18px!important}
+  html[data-app] header .ib svg{width:19px!important;height:19px!important}
+
+  /* Hero compacto */
+  html[data-app] #app .hero{
+    margin:4px 0 10px!important;padding:14px 16px 16px!important;
+    border-radius:18px!important;min-height:0!important
+  }
+  html[data-app] #app .hero .eb{font-size:9.5px!important;letter-spacing:1.1px!important}
+  html[data-app] #app .hero h1{font-size:22px!important;line-height:1.15!important;max-width:none!important;margin:8px 0 3px!important}
+  html[data-app] #app .hero .s{font-size:13px!important}
+  html[data-app] #app .hero .hbt{grid-template-columns:auto auto!important;justify-content:flex-start!important;gap:8px!important}
+  html[data-app] #app .hero .hbt .cta{width:auto!important;min-height:42px!important;padding:0 16px!important;font-size:13.5px!important}
+
+  /* Encabezados de sección discretos */
+  html[data-app] #app .sec{margin:16px 0 8px!important}
+  html[data-app] #app .sec h2{font-size:15px!important}
+  html[data-app] #app .sec .ey{font-size:9px!important;letter-spacing:1.2px!important}
+  html[data-app] #app .sec a{font-size:12px!important}
+
+  /* Buscador */
+  html[data-app] #app .sb{margin-bottom:10px!important}
+
+  /* Tarjetas de destacados y novedades */
+  html[data-app] #app .fc .nm,
+  html[data-app] #app .fcb2 .nm{font-size:14.5px!important;line-height:1.25!important}
+  html[data-app] #app .fc .dcat,
+  html[data-app] #app .fc .drate,
+  html[data-app] #app .fcb2 .dcat,
+  html[data-app] #app .fcb2 .drate,
+  html[data-app] #app .fsu .ub,
+  html[data-app] #app .extracto{font-size:11px!important}
+  html[data-app] #app .fcb2{padding:9px 10px!important}
+
+  /* Directorio de negocios */
+  html[data-app] #app .bc{padding:10px!important;border-radius:14px!important;margin-bottom:9px!important;gap:10px!important}
+  html[data-app] #app .bc .av{width:58px!important;height:58px!important;font-size:26px!important}
+  html[data-app] #app .bc .info>b{font-size:14px!important}
+  html[data-app] #app .bc .mu{font-size:11.5px!important}
+  html[data-app] #app .bc .bact .wab{font-size:11px!important}
+  html[data-app] #app .bc .go{width:32px!important;height:32px!important;font-size:17px!important}
+
+  /* Categorías y provincias */
+  html[data-app] #app .cw>span{font-size:12px!important}
+  html[data-app] #app .cc{font-size:11px!important}
+  html[data-app] #app .cc em svg{width:16px!important;height:16px!important}
+  html[data-app] #app .zrow b{font-size:13px!important}
+  html[data-app] #app .zrow span{font-size:11px!important}
+
+  /* Botones y publicaciones */
+  html[data-app] #app .btn{font-size:13.5px!important;padding:9px 16px!important}
+  html[data-app] #app .chip{font-size:13px!important}
+  html[data-app] #app .pt{font-size:14px!important}
+  html[data-app] #app .big{font-size:17px!important}
+
+  /* Nav inferior más nativa */
+  html[data-app] nav#nav{
+    background:rgba(13,23,39,.94)!important;
+    -webkit-backdrop-filter:blur(16px) saturate(140%)!important;
+    backdrop-filter:blur(16px) saturate(140%)!important
+  }
+  html[data-app] nav#nav a{font-size:9.5px!important}
+  html[data-app] nav#nav a svg{width:22px!important;height:22px!important}
+  html[data-app] nav#nav a.on{color:var(--or)!important}
+  html[data-app] nav#nav a.pub{margin-top:-26px!important}
+  html[data-app] nav#nav a.pub i{width:54px!important;height:54px!important;font-size:29px!important}
+
+  /* Transición de vista tipo app */
+  html[data-app] #app.vin{animation:appViewIn .22s ease-out both}
+}
+@media(max-width:768px) and (prefers-reduced-motion:reduce){
+  html[data-app] #app.vin{animation:none!important}
+}
 </style>
 <script>try{var _ist=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;if(_ist)document.documentElement.setAttribute('data-app','');if((navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory&&navigator.deviceMemory<=2)||/[?&]lite=1/.test(location.search))document.documentElement.classList.add('lite')}catch(e){}</script>
 </head>
@@ -2883,7 +2978,7 @@ function autoCar(){carTs.forEach(clearInterval);carTs=[];if(!AUTO_CARRUSEL||matc
   if(pdots?.length){const step=()=>(r.children[0]?.offsetWidth||300)+gap;pdots.forEach((d,i)=>d.addEventListener('click',()=>{hold=Date.now()+6000;r.scrollTo({left:i*step(),behavior:'smooth'})}));const pdup=()=>{const cw=r.children[0]?.offsetWidth||300,ix=Math.min(pdots.length-1,Math.floor(r.scrollLeft/(cw+gap)));pdots.forEach((d,i)=>d.classList.toggle('on',i===ix));};r.addEventListener('scroll',()=>requestAnimationFrame(pdup),{passive:true});requestAnimationFrame(pdup);}
   carTs.push(setInterval(()=>{if(view!='inicio'||!r.isConnected||document.hidden||Date.now()<hold)return;requestAnimationFrame(()=>{if(!r.isConnected)return;const w=(r.children[0]?.offsetWidth||300)+gap;
    if(r.scrollLeft+r.clientWidth>=r.scrollWidth-6)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:w,behavior:'smooth'})})},AUTO_MS+(n?800:0)))})}
-function render(){render0();window.__rendered=true;updHeader();updBell();autoplay();autoCar();if(!window.__splashDone){window.__splashDone=true;const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),460)}}}
+function render(){render0();window.__rendered=true;updHeader();updBell();autoplay();autoCar();if(!window.__splashDone){window.__splashDone=true;const s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(()=>s.remove(),460)}}if(document.documentElement.hasAttribute('data-app')&&view!==window.__animView){window.__animView=view;const a=document.getElementById('app');if(a){a.classList.remove('vin');void a.offsetWidth;a.classList.add('vin')}}}
 function render0(){
  if(view!='negocio')document.title='AnunciateCR 🇨🇷 Negocios ticos cerca de ti';
  navr();const A=$('app');A.className='w'+((view=='inicio'||view=='siguiendo')?'':' narrow');
