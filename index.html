@@ -2639,8 +2639,8 @@ const L=k=>{try{return JSON.parse(localStorage.getItem('ts_'+k)||'null')}catch(e
 const S=(k,v)=>{mem[k]=v;try{localStorage.setItem('ts_'+k,JSON.stringify(v))}catch(e){}};
 
 async function init(){
- let ensureAuth=async()=>{};
- if(!DEMO){const c=L('cache');if(c){biz=c.biz;posts=c.posts;ratings=c.ratings;if(!['perfil','publicar'].includes(view))render()}}
+ let ensureAuth=async()=>{};let bootRendered=false;
+ if(!DEMO){const c=L('cache');if(c){biz=c.biz;posts=c.posts;ratings=c.ratings;if(!['perfil','publicar'].includes(view)){render();bootRendered=true}}}
  if(DEMO){
   for(const c of['businesses','posts','users','ratings','comments','reviews','events','config'])if(!L(c))S(c,seed[c]||[]);
   db={
@@ -2675,15 +2675,15 @@ async function init(){
    upload:async(f,path,onp)=>import(B+"firebase-storage.js").then(ST=>new Promise((res,rej)=>{const r=ST.ref(ST.getStorage(app),path),t=ST.uploadBytesResumable(r,f);let last=Date.now();
     const w=setInterval(()=>{if(Date.now()-last>25000){clearInterval(w);t.cancel();rej(Error('Storage no responde. Revisa que Storage esté activado en Firebase y que las reglas estén publicadas.'))}},2000);
     t.on('state_changed',x=>{last=Date.now();onp&&onp(Math.round(x.bytesTransferred/x.totalBytes*100))},e=>{clearInterval(w);rej(e)},async()=>{clearInterval(w);res(await ST.getDownloadURL(r))})}))};
-  window.__stage='preparando sesión';let u=null,A=null,au=null,pending=null;
-  const applyU=async()=>{
+  window.__stage='preparando sesión';let u=null,A=null,au=null,pending=null,authReady=false;
+  const applyU=async(rerender=true)=>{
    me=u;myFollow=[];myReact={};myType='';
    if(me){try{const r=await db.get('users',me.uid);myFollow=r?.following||[];myReact=r?.reacts||{};myType=r?.type||''}catch(e){console.error('usuario',e)}}
-   if(window.__rendered){try{render()}catch(e){console.error(e)}}
+   if(window.__rendered){try{if(rerender)render();else{updHeader();updBell()}}catch(e){console.error(e)}}
   };
   ensureAuth=()=>{if(!pending)pending=(async()=>{
    A=await imp(B+"firebase-auth.js");au=A.getAuth(app);
-   A.onAuthStateChanged(au,x=>{const nu=x?{uid:x.uid,email:x.email}:null;if((nu&&nu.uid)!=(u&&u.uid)){u=nu;applyU()}});
+   A.onAuthStateChanged(au,x=>{const nu=x?{uid:x.uid,email:x.email}:null;const first=!authReady;authReady=true;const changed=(nu&&nu.uid)!=(u&&u.uid);u=nu;if(changed)applyU(!first);else if(first)applyU(false);});
    return A;
   })().catch(e=>{pending=null;throw e});return pending};
   auth={cur:()=>u,reset:async e=>{await ensureAuth();return A.sendPasswordResetEmail(au,e)},
@@ -2695,8 +2695,8 @@ async function init(){
   if(['perfil','publicar'].includes(view))await kickAuth();
   else setTimeout(()=>{if(window.requestIdleCallback)requestIdleCallback(kickAuth);else kickAuth()},6000);
  }
- window.__stage='cargando datos';try{await Promise.race([load(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('tiempo agotado cargando datos')),15000))])}catch(e){console.error('Firestore',e);const a=$('app');if(a)a.innerHTML='<div class="msg">No se pudieron cargar los datos ('+esc(e.code||e.message)+'). Revisa las reglas de Firestore y recarga.</div>'}
- window.__stage='dibujando';try{render()}catch(e){console.error(e);diag('Error al dibujar la página: '+e.message)}
+ window.__stage='cargando datos';const _sig=()=>biz.length+'|'+posts.length+'|'+(posts[0]?.id||'')+'|'+(biz[0]?.id||'');const _s0=_sig();try{await Promise.race([load(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('tiempo agotado cargando datos')),15000))])}catch(e){console.error('Firestore',e);const a=$('app');if(a&&!window.__rendered)a.innerHTML='<div class="msg">No se pudieron cargar los datos ('+esc(e.code||e.message)+'). Revisa las reglas de Firestore y recarga.</div>'}
+ window.__stage='dibujando';try{if(!bootRendered||_sig()!==_s0)render();else{window.__rendered=true;updHeader();updBell()}}catch(e){console.error(e);diag('Error al dibujar la página: '+e.message)}
 }
 
 /* ====== 3. ESTADO Y VISTAS ====== */
@@ -2842,9 +2842,9 @@ function autoCar(){carTs.forEach(clearInterval);carTs=[];if(!AUTO_CARRUSEL||matc
   ['touchstart','pointerdown','wheel','mouseenter','focusin'].forEach(e=>r.addEventListener(e,h,{passive:true}));
   const gap=r.classList.contains('bcar')?12:10;
   const pdots=r.parentElement?.querySelector('.cwdots')?.querySelectorAll('.dot');
-  if(pdots?.length){const pdup=()=>{const cw=r.children[0]?.offsetWidth||300,ix=Math.min(pdots.length-1,Math.floor(r.scrollLeft/(cw+gap)));pdots.forEach((d,i)=>d.classList.toggle('on',i===ix));};r.addEventListener('scroll',pdup,{passive:true});pdup();}
-  carTs.push(setInterval(()=>{if(view!='inicio'||!r.isConnected||document.hidden||Date.now()<hold)return;const w=r.children[0].offsetWidth+gap;
-   if(r.scrollLeft+r.clientWidth>=r.scrollWidth-6)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:w,behavior:'smooth'})},AUTO_MS+(n?800:0)))})}
+  if(pdots?.length){const pdup=()=>{const cw=r.children[0]?.offsetWidth||300,ix=Math.min(pdots.length-1,Math.floor(r.scrollLeft/(cw+gap)));pdots.forEach((d,i)=>d.classList.toggle('on',i===ix));};r.addEventListener('scroll',()=>requestAnimationFrame(pdup),{passive:true});requestAnimationFrame(pdup);}
+  carTs.push(setInterval(()=>{if(view!='inicio'||!r.isConnected||document.hidden||Date.now()<hold)return;requestAnimationFrame(()=>{if(!r.isConnected)return;const w=(r.children[0]?.offsetWidth||300)+gap;
+   if(r.scrollLeft+r.clientWidth>=r.scrollWidth-6)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:w,behavior:'smooth'})})},AUTO_MS+(n?800:0)))})}
 function render(){render0();window.__rendered=true;updHeader();updBell();autoplay();autoCar()}
 function render0(){
  if(view!='negocio')document.title='AnunciateCR 🇨🇷 Negocios ticos cerca de ti';
