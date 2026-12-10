@@ -1432,9 +1432,10 @@ button{font-family:var(--ff-body)}
   border:1px solid transparent!important;border-radius:var(--r-md)!important;
   font:600 14px var(--ff-body)!important;letter-spacing:.005em;
   box-shadow:none!important;cursor:pointer;
-  transition:background .15s var(--ease),border-color .15s var(--ease),transform .12s var(--ease)
+  transition:background .15s var(--ease),transform .12s var(--ease)
 }
 .btn:hover,.cta:hover,.wlbt:hover,.sadb:hover,.regbtn:hover{background:var(--orange-hi)!important}
+.btn.o,.cta.ol,.hero .cta{transition:background .15s var(--ease),border-color .15s var(--ease),transform .12s var(--ease)}
 .btn:active,.cta:active{transform:translateY(1px)}
 .btn.o,.cta.ol{
   background:transparent!important;color:var(--ink)!important;
@@ -2878,7 +2879,7 @@ function render0(){
   ${installCard()}`;
   $('q').oninput=e=>{q=e.target.value;renderDir()};
   $('q').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();goSearch()}};
-  requestAnimationFrame(()=>{document.querySelectorAll('.row.cats').forEach((r,i)=>{r.scrollLeft=old[i]||0});const nb=document.querySelector('.bcar');if(nb)nb.scrollLeft=ob});
+  requestAnimationFrame(()=>{document.querySelectorAll('.row.cats').forEach((r,i)=>{if(old[i])r.scrollLeft=old[i]});const nb=document.querySelector('.bcar');if(nb&&ob)nb.scrollLeft=ob});
  }
  else if(view=='zona'){
   const p=Object.keys(CRL).find(k=>pSlug(k)==String(arg||'').toLowerCase())||'Limón';
@@ -3511,7 +3512,7 @@ const imgW=(u,w=440)=>{const s=safeImg(u);if(!s||!s.includes('/upload/'))return 
     return pre+parts.join(',')+post;
   });
 };
-const imgAvif=u=>/^https:\/\/res\.cloudinary\.com\//i.test(u||'')&&u.includes('f_auto')?u.replace('f_auto','f_avif'):'';
+const imgAvif=u=>/^https:\/\/res\.cloudinary\.com\//i.test(u||'')&&u.includes('f_auto')?u.replace('f_auto','f_avif').replace(/q_auto(:eco)?/,'q_55'):'';
 const picW=(u,w=440,cls='fci',alt='',attrs='')=>{const s=imgW(u,w),a=imgAvif(s);return a?`<picture><source srcset="${a}" type="image/avif"><img class="${cls}" src="${s}" alt="${alt}" ${attrs} width="440" height="440"></picture>`:`<img class="${cls}" src="${s}" alt="${alt}" ${attrs}>`};
 const safeVid=u=>/^https:\/\//i.test(u||'')?esc(u):'';
 const seen=new Set();
